@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Pass Purchase - Vasavi College of Engineering</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header h1 {
+            background-color: #ffca3a;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            font-size: 2.5em;
+            color: #333;
+        }
+        main {
+            max-width: 600px;
+            margin: 20px auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto 20px;
+            border-radius: 10px;
+        }
+        ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        h2 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        select, input[type="text"], input[type="email"], input[type="tel"] {
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1em;
+        }
+        #ticketPrice {
+            font-weight: bold;
+            color: #007bff;
+            margin-bottom: 15px;
+            display: none;
+        }
+        input[type="submit"] {
+            background-color: #28a745;
+            color: white;
+            font-size: 1.2em;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        input[type="submit"]:hover {
+            background-color: #218838;
+        }
+        footer {
+            text-align: center;
+            background-color: red;
+            color: white;
+            padding: 15px 0;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Vasavi College of Engineering - E CELL EVENT</h1>
+    </header>
+    <main>
+        <img src="data:image/jpeg;base64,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" alt="Event Image">
+        <h3> Vasavi college of enineering is hosting an <b>E-cell Event</b></h3>
+        <p>this event bring students,innovators,and future entrepreneurs together</p>
+        <ol>
+            <li>Get a certificate that adds value to resume </li>
+            <li>Expand your network</li>
+            <li>Explore market insights</li>
+        </ol>
+        <h2>Buy Your Pass Now</h2>
+        <form id="purchaseForm">
+            <label for="type">Pass Type:</label>
+            <select name="type" id="type" required>
+                <option value="" disabled selected>Select pass type</option>
+                <option value="gold">Gold</option>
+                <option value="silver">Silver</option>
+                <option value="bronze">Bronze</option>
+            </select>
+            <p id="ticketPrice"></p>
+
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+            
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+            
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required pattern="[0-9]{10}" maxlength="10">
+
+            <input type="submit" value="Submit">
+        </form>
+        <p id="message" style="color:green; font-weight:bold; display:none;">Successfully purchased!</p>
+    </main>
+    <footer>
+        Contact: ********<br>
+        Email: @mail.com
+    </footer>
+    <script>
+        // Ticket prices based on pass type
+        const prices = {
+            gold: '₹1000',
+            silver: '₹800',
+            bronze: '₹500'
+        };
+
+        const priceDisplay = document.getElementById('ticketPrice');
+        const typeSelect = document.getElementById('type');
+
+        // Shows the price as soon as the user selects a pass type
+        typeSelect.addEventListener('change', function() {
+            const selected = this.value;
+            if (prices[selected]) {
+                priceDisplay.textContent = "Ticket Price: " + prices[selected];
+                priceDisplay.style.display = 'block';
+            } else {
+                priceDisplay.style.display = 'none';
+                priceDisplay.textContent = '';
+            }
+        });
+
+        // Handles purchase form submission
+        document.getElementById('purchaseForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            var type = document.getElementById('type').value;
+            var name = document.getElementById('name').value.trim();
+            var email = document.getElementById('email').value.trim();
+            var phone = document.getElementById('phone').value.trim();
+
+            // phone (10 digits)
+            var phonePattern = /^[0-9]{10}$/;
+            
+            if(type && name && email && phonePattern.test(phone)) {
+                document.getElementById('message').style.display = 'block';
+                this.reset();
+                priceDisplay.style.display = 'none';
+            } else {
+                alert('Please fill out all fields correctly, including a valid 10-digit phone number.');
+            }
+        });
+    </script>
+</body>
+</html>
